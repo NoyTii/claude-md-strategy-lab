@@ -29,3 +29,16 @@ jupyter notebook notebooks/explore.ipynb
 - `notebooks/explore.ipynb` — adds the repo root to `sys.path` (`sys.path.append('..')`) so it can `from pipelines.load import load_orders`, then loads orders into a pandas DataFrame for analysis (e.g. revenue by product).
 - `models/` — reserved for dbt models; empty aside from a `.gitkeep` placeholder. `dbt-core` is listed in `requirements.txt` but no `dbt_project.yml` or profile exists yet.
 - `data/orders.csv` — sample orders data (`order_id, customer_id, product, quantity, price, order_date`). This file, and everything else under `data/`, is gitignored — it exists locally but is not tracked or pushed.
+
+
+## Domain
+
+- Warehouse / dialect: BigQuery Standard SQL.
+
+- Active customer = ordered in the last 90 days.
+
+- Revenue = price × quantity, net of refunds.
+
+- Join orders → customers on `customer_id`, never on email.
+
+- IMPORTANT: never query `prod.*` without a `LIMIT`; explore in `sandbox.*`.
